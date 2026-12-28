@@ -26,6 +26,10 @@ app.use(express.urlencoded({
   limit: "10mb",
 }));
 
+app.get("/",(req,res)=>{
+    res.end("<h1>SERVER WORKING</h1>")
+})
+
 app.use("/api/v1",categoryRoute);   //feture scope
 app.use("/api/v1",transactionRoute);
 app.use("/api/v1",adminRoute);
