@@ -1,33 +1,51 @@
 import asyncHandler from "../util/asyncHandler.js"; 
 import categorys from "../models/category.model.js";
 import transactions from "../models/transaction.model.js";
+import { uploadToCloudinary } from "../util/cloudinaryUpload.js";
 
-export const postTransaction = asyncHandler(async (req,res,next)=>{
+export const postTransaction = asyncHandler(async (req, res, next) => {
     const data = req.body;
-    
-    if(!data.amount || !data.category || !data.type)
-        return res.status(400).json({success:false,message:"Enter valid details."});
-    
-    // const hasCategory = await categorys.findOne({name:data.category}); // future scop
 
-    // if(!hasCategory)
-    //     return res.status(400).json({success:false,message:"category not found."});
-console.log(req?.user?._id)
+    if (!data.amount || !data.category || !data.type) {
+        return res.status(400).json({
+            success: false,
+            message: "Enter valid details."
+        });
+    }
+
+    let billImageUrl = null;
+    let billImagePublicId = null;
+
+    // Upload image to Cloudinary if user attached a bill
+    if (req.file) {
+        const result = await uploadToCloudinary(req.file.buffer);
+
+        billImageUrl = result.secure_url;
+        billImagePublicId = result.public_id;
+    }
+
     const madeTransaction = new transactions({
-        userId:req?.user?._id,
-        amount:data.amount,
-        category:data.category,
-        description:data?.description || "",
-        type:data.type,
-        createdAt:new Date(data.date.replaceAll("/","-"))
+        userId: req?.user?._id,
+        amount: Number(data.amount),
+        category: data.category,
+        description: data?.description || "",
+        type: data.type,
+        createdAt: data.date
+            ? new Date(data.date)
+            : new Date(),
+        billImageUrl,
+        billImagePublicId
     });
-    
-    const newTransaction = await  madeTransaction.save();
 
-    if(!newTransaction)
-        return res.status(400).json({success:false,message:"Something want wrong try again."});
+    const newTransaction = await madeTransaction.save();
 
-    res.status(200).json({success:true,message:"Transaction added",data:{newTransaction}});
+    return res.status(201).json({
+        success: true,
+        message: "Transaction added",
+        data: {
+            newTransaction
+        }
+    });
 });
 
 export const getTransaction = asyncHandler(async (req, res, next)=>{
@@ -76,3 +94,4 @@ export const deletTransaction = asyncHandler( async (req, res, next)=>{
 
     res.status(200).json({success:true,message:"transaction deleted"});
 });
+

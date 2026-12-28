@@ -20,8 +20,11 @@ app.use(cors({
 //middlerware
 app.use(express.static('public'))
 app.use(cookieParser())
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }))
+app.use(express.json({ limit: "10mb" }));
+app.use(express.urlencoded({
+  extended: true,
+  limit: "10mb",
+}));
 
 app.use("/api/v1",categoryRoute);   //feture scope
 app.use("/api/v1",transactionRoute);
@@ -29,7 +32,7 @@ app.use("/api/v1",adminRoute);
 app.use("/api/v1",budgetRoute);
 
 try {
-    await databaseConnection(process.env.DATABASE_URL, process.env.DATABASE_NAME);  // db connection
+    await databaseConnection(process.env.MONGODB_URI, process.env.DATABASE_NAME);  // db connection
 
     //run server
     app.listen(process.env.PORT || 5000,()=>{   

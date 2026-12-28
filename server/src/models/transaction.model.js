@@ -1,34 +1,46 @@
 import mongoose from "mongoose";
 
-const transactionSchema = new mongoose.Schema({
-    userId:{
-         type:mongoose.Types.ObjectId,
-         ref:"amin"
+const transactionSchema = new mongoose.Schema(
+  {
+    userId: {
+      type: mongoose.Types.ObjectId,
+      ref: "amin",
     },
-    amount:{
-        type:mongoose.Types.Double,
-        required:true,
+    amount: {
+      type: mongoose.Types.Double,
+      required: true,
     },
     // category:{
     //     type:mongoose.Types.ObjectId,
     //     ref:"categorys"
     // },
-    category:{
-        type:String,
-        ref:"other"
+    category: {
+      type: String,
+      ref: "other",
     },
-    description:{
-        type:String,
-        default:""
+    description: {
+      type: String,
+      default: "",
     },
-    type:{
-        type:String,
-        enum:["expense","income"]
-    }
-},{ 
-    timestamps:true
-});
+    type: {
+      type: String,
+      enum: ["expense", "income"],
+    },
+    billImageUrl: {
+      type: String,
+      default: null,
+    },
 
-const transactions = mongoose.model("transactions",transactionSchema);
+    billImagePublicId: {
+      type: String,
+      default: null,
+    },
+  },
+  {
+    timestamps: true,
+  },
+);
+
+const transactions = mongoose.model("transactions", transactionSchema);
 
 export default transactions;

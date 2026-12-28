@@ -16,7 +16,6 @@ export const register = asyncHandler (async(req, res) => {
       if (existemail) {
         return res.status(400).json({ message: "Email already exists" });
       }
-      console.log(name,email,password); 
   
       const hash = await plainToHash(password);
       const newUser = await admin.create({ email,name, password: hash });
@@ -42,7 +41,6 @@ export const login = asyncHandler(async (req, res) => {
     const token = jwt.sign(payload, process.env.ACCESS_TOKEN_KEY, { expiresIn: "10h"});
 
     res.cookie("admin", token, { httpOnly: true, maxAge:10 *60 * 60 * 1000 });
-    console.log(token, isMatch, user);
     return res.status(200).json({success:true, message: "Login successful",data:{id:user.id,name:user.name,email:user.email} });
 });
 

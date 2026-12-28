@@ -5,9 +5,7 @@ async function databaseConnection(url,name){
         if(!url || !name)
             throw new Error("url or name not given");
             
-        await mongoose.connect(url,{
-            dbName:name
-        });
+        await mongoose.connect(url);
 
     } catch (error) {
         throw new Error(error);
