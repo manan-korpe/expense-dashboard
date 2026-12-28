@@ -13,7 +13,7 @@ const app = express();
 
 //for frontend connection 
 app.use(cors({
-    origin:"*",
+    origin:"https://expense-dashboard-client-3q9t2fn7x-manan-korpes-projects.vercel.app",
     credentials:true
 }));
 
