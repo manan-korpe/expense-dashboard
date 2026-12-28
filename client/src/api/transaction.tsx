@@ -1,14 +1,8 @@
-import axios from "axios";
+import axios from "./axios.js";
 
 export async function addTransactionApi(data) {
   try {
-    const response = await axios.post(
-      "http://localhost:8000/api/v1/transaction",
-      data,
-      {
-        withCredentials: true,
-      },
-    );
+    const response = await axios.post("/transaction", data);
     return response?.data?.data?.newTransaction;
   } catch (error) {
     throw new Error(error?.response?.data?.message || "Something want wrong");
@@ -17,12 +11,7 @@ export async function addTransactionApi(data) {
 
 export async function getTransactionApi() {
   try {
-    const response = await axios.get(
-      "http://localhost:8000/api/v1/transaction",
-      {
-        withCredentials: true,
-      },
-    );
+    const response = await axios.get("/transaction");
     const updateData = response?.data?.data?.transactionHistory.map((val) => {
       return {
         ...val,
@@ -37,14 +26,10 @@ export async function getTransactionApi() {
 
 export async function putTransactionApi(id, data) {
   try {
-    const response = await axios.post(
-      `http://localhost:8000/api/v1/transaction/${id}`,
-      data,
-      {
-        withCredentials: true,
-        headers: { "Content-Type": "multipart/form-data" },
-      },
-    );
+    const response = await axios.post(`/transaction/${id}`, data, {
+      withCredentials: true,
+      headers: { "Content-Type": "multipart/form-data" },
+    });
     return response?.data;
   } catch (error) {
     throw new Error(error?.response?.data?.message || "Something want wrong");
@@ -53,12 +38,7 @@ export async function putTransactionApi(id, data) {
 
 export async function deleteTransactionApi(id) {
   try {
-    const response = await axios.delete(
-      `http://localhost:8000/api/v1/transaction/${id}`,
-      {
-        withCredentials: true,
-      },
-    );
+    const response = await axios.delete(`/transaction/${id}`);
     return response?.data;
   } catch (error) {
     throw new Error(error?.response?.data?.message || "Something want wrong");

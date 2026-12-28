@@ -1,9 +1,4 @@
-import Axios from "axios";
-
-const axios = Axios.create({
-    baseURL:"http://localhost:8000/api/v1",
-    withCredentials:true
-});
+import axios from "./axios.js";
 
 export async function getBudgetApi() {
     try {
