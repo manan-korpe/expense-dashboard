@@ -189,7 +189,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       setBudgets(prev => 
         prev.map(b => 
-          b._id === id ? { ...b, ...budgetUpdate } : b
+          b.id === id ? { ...b, ...budgetUpdate } : b
         )
       );
       toast.success('Budget updated');
@@ -201,7 +201,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const deleteBudget = async(id: string) => {
     try {
       const response = await deleteBudgetApi(id);
-      setBudgets(prev => prev.filter(b => b._id !== id));
+      setBudgets(prev => prev.filter(b => b.id !== id));
       toast.success('Budget deleted');
     } catch (error) {
       console.log(error);
