@@ -13,7 +13,7 @@ const app = express();
 
 //for frontend connection 
 app.use(cors({
-    origin:"http://localhost:8080",
+    origin:"*",
     credentials:true
 }));
 
